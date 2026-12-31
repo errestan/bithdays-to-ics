@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "birthdays-to-ics"
+version = "0.1.0"
+description = "Create an .ics calendar file of birthdays for a single year from a CSV of contacts"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "arrow",
+    "ics>=0.7.3,<0.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+birthdays-to-ics = "birthdays_to_ics:main"
+
+[tool.setuptools]
+py-modules = ["birthdays_to_ics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
